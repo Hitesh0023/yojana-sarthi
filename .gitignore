@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Build output
+static/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Environment
+.env
+.env*
+
+# Vercel
+.vercel
+.vercel/
+
+# Data / ML artifacts & raw caches
+data/cache/
+data/raw/
+data/chunks/
+models/
+*.pkl
+*.npy
+*.faiss
+
+# Logs
+scraper/logs/*.log
+backend/logs/*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives & personal files
+archive.zip
+updated_data.csv
+Hitesh_Chaudhari_Resume.pdf

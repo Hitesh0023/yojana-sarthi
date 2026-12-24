@@ -1,0 +1,46 @@
+# YojanaSarthi Backend Dependencies
+
+# Web Framework
+fastapi
+uvicorn[standard]
+
+# LLM & Embeddings
+google-generativeai
+sentence-transformers
+faiss-cpu
+
+# Data Processing
+numpy
+pandas
+
+# Database
+firebase-admin
+
+# Scraping
+requests
+beautifulsoup4
+
+# Utils
+python-dotenv
+pydantic
+
+requests
+python-dotenv
+pandas
+numpy
+tqdm
+
+sentence-transformers
+faiss-cpu
+
+fastapi
+uvicorn
+
+google-generativeai
+
+langchain
+langchain-community
+
+pydantic
+gtts
+deep-translator

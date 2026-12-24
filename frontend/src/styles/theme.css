@@ -1,0 +1,122 @@
+:root {
+  /* Core Brand Palette — Modern Digital India Civic-Tech */
+  --primary: #0B2545;
+  --primary-mid: #133B6E;
+  --primary-rgb: 11, 37, 69;
+  --secondary: #1D4ED8;
+  --teal: #0D9488;
+  --teal-soft: #CCFBF1;
+  --action: #FF6B00;
+  --saffron: #FF6B00;
+  --saffron-light: #FF8A2B;
+  --saffron-hover: #EA580C;
+  --saffron-soft: #FFF1E6;
+  --success: #059669;
+  --emerald: #059669;
+  --emerald-bg: #ECFDF5;
+  --emerald-border: #A7F3D0;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --warning: #D97706;
+  --warning-bg: #FFFBEB;
+
+  /* Surfaces & Canvas */
+  --bg-main: #F1F5F9;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-sidebar: #071930;
+
+  /* Gradients */
+  --blue-gradient: linear-gradient(135deg, #071A33 0%, #0D2E59 42%, #134B8A 78%, #0E7490 100%);
+  --saffron-gradient: linear-gradient(135deg, #FF6B00 0%, #FF8A2B 100%);
+  --surface-glow: radial-gradient(ellipse 80% 60% at 80% -10%, rgba(13, 148, 136, 0.12), transparent 60%),
+                  radial-gradient(ellipse 60% 50% at 10% 0%, rgba(255, 107, 0, 0.06), transparent 55%);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-on-dark: #FFFFFF;
+  --text-on-saffron: #FFFFFF;
+
+  /* Layout & Geometry */
+  --sidebar-width: 288px;
+  --header-height: 70px;
+  --border-light: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-subtle: #F1F5F9;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Layered Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -6px rgba(11, 37, 69, 0.10), 0 2px 6px rgba(11, 37, 69, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(11, 37, 69, 0.16), 0 4px 12px rgba(11, 37, 69, 0.06);
+  --shadow-saffron: 0 8px 20px -6px rgba(255, 107, 0, 0.45);
+  --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  background-image: var(--surface-glow);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.55;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; transition: var(--transition); }
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+input, select, textarea { font-family: inherit; font-size: 0.95rem; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #E2E8F0; }
+::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #64748B; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

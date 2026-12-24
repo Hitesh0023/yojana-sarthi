@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "matrix": "Scheme Matrix",
+    "voice": "Voice Portal",
+    "planner": "Benefit Planner",
+    "admin": "Admin Console",
+    "language": "Languages",
+    "home": "Portal Home & Finder",
+    "wizard": "Scheme Application Wizard",
+    "docs": "Document Compliance",
+    "predictor": "Rejection Risk Check",
+    "profile": "Citizen Profile"
+  },
+  "app": {
+    "title": "Yojana Sarthi",
+    "welcome": "Welcome back",
+    "logout": "Sign Out"
+  },
+  "multilingual": {
+    "title": "Language Settings",
+    "subtitle": "Choose your preferred language for static UI elements.",
+    "active": "Active Language",
+    "select": "Select Language",
+    "save": "Apply Settings",
+    "success": "Language settings updated successfully!"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "functions": {
+    "api/schemes/*.js": {
+      "includeFiles": "lib/schemes_bundle.json.gz"
+    },
+    "api/chat.js": {
+      "includeFiles": "lib/schemes_bundle.json.gz"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/verification/digilocker/status/:verification_id",
+      "destination": "/api/verification/digilocker/status/[verification_id]?verification_id=:verification_id"
+    },
+    {
+      "source": "/api/admin/citizens/:user_id/status",
+      "destination": "/api/admin/citizens/status?user_id=:user_id"
+    },
+    {
+      "source": "/api/admin/fraud-alerts/:fraud_id/status",
+      "destination": "/api/admin/fraud-alerts/status?fraud_id=:fraud_id"
+    },
+    {
+      "source": "/api/schemes/",
+      "destination": "/api/schemes/index"
+    },
+    {
+      "source": "/api/chat/",
+      "destination": "/api/chat"
+    },
+    {
+      "source": "/api/translate/",
+      "destination": "/api/translate"
+    },
+    {
+      "source": "/api/speech/tts/",
+      "destination": "/api/speech/tts"
+    },
+    {
+      "source": "/((?!api/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

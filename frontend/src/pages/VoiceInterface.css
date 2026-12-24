@@ -1,0 +1,337 @@
+.voice-interface-page {
+  animation: fadeIn 0.4s ease-out;
+  padding: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.voice-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.voice-header h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.voice-header .subtitle {
+  color: #64748b;
+  font-size: 1.05rem;
+  margin-top: 0.5rem;
+}
+
+/* Voice Control Card */
+.voice-control-panel {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Language selector button row */
+.voice-lang-selector {
+  display: flex;
+  background-color: #f1f5f9;
+  padding: 0.25rem;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.voice-lang-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.voice-lang-btn:hover {
+  color: #0f172a;
+}
+
+.voice-lang-btn.active {
+  background-color: white;
+  color: #6366f1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Waveform bars */
+.voice-waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 50px;
+}
+
+.w-bar {
+  width: 4px;
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.voice-waveform.active .w-bar {
+  background-color: #6366f1;
+  animation: bounce 0.8s ease-in-out infinite alternate;
+}
+
+.voice-waveform.active .bar-1 { animation-delay: 0.1s; }
+.voice-waveform.active .bar-2 { animation-delay: 0.2s; }
+.voice-waveform.active .bar-3 { animation-delay: 0.3s; }
+.voice-waveform.active .bar-4 { animation-delay: 0.4s; }
+.voice-waveform.active .bar-5 { animation-delay: 0.3s; }
+.voice-waveform.active .bar-6 { animation-delay: 0.2s; }
+.voice-waveform.active .bar-7 { animation-delay: 0.1s; }
+.voice-waveform.active .bar-8 { animation-delay: 0.0s; }
+
+@keyframes bounce {
+  from { height: 8px; transform: scaleY(1); }
+  to { height: 40px; transform: scaleY(1.2); }
+}
+
+/* Action mic triggers */
+.voice-action-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.voice-mic-trigger {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+  transition: all 0.2s ease;
+}
+
+.voice-mic-trigger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+.voice-mic-trigger.recording {
+  background-color: #ef4444;
+  animation: pulse-red 1.5s infinite;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+}
+
+@keyframes pulse-red {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.status-tip {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Error Banner */
+.voice-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Transcript Box */
+.voice-transcript-wrapper {
+  width: 100%;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: left;
+}
+
+.voice-transcript-wrapper .box-lbl {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+
+.transcript-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0.35rem 0 0 0;
+  line-height: 1.4;
+}
+
+.transcript-text .interim {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* AI Response Card */
+.voice-response-card {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.response-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ai-meta .sparkle-icon {
+  color: #6366f1;
+}
+
+/* Audio synthesis playback btn */
+.tts-playback-control-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tts-playback-control-btn:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.tts-playback-control-btn.playing {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+  color: #ef4444;
+}
+
+.response-body-area {
+  padding-top: 0.5rem;
+}
+
+.response-para {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #334155;
+  margin: 0;
+}
+
+/* Response Loader Skeletons */
+.response-skeleton-loader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.s-line {
+  height: 16px;
+  background-color: #f1f5f9;
+  border-radius: 4px;
+  animation: pulse-gray 1.2s infinite alternate;
+}
+
+.s-line.short {
+  width: 60%;
+}
+
+@keyframes pulse-gray {
+  from { background-color: #f1f5f9; }
+  to { background-color: #e2e8f0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .voice-interface-page {
+    padding: 0.5rem 0;
+    gap: 1.1rem;
+  }
+  .voice-header {
+    margin-bottom: 0.5rem;
+  }
+  .voice-header h1 {
+    font-size: 1.6rem;
+  }
+  .voice-header .subtitle {
+    font-size: 0.92rem;
+  }
+  .voice-control-panel {
+    padding: 1.35rem 1rem;
+    gap: 1.35rem;
+  }
+  .voice-lang-btn {
+    padding: 0.5rem 0.55rem;
+    font-size: 0.8rem;
+  }
+  .voice-response-card {
+    padding: 1.15rem;
+  }
+  .response-header-row {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+}
