@@ -10,13 +10,15 @@ import {
   MessageSquare,
   Mic,
   LayoutDashboard,
-  Bookmark
+  Bookmark,
+  LogIn
 } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Sidebar from './Sidebar';
 import ChatWidget from './ChatWidget';
 import emblem from '../assets/images/emblem.png';
+import { useAuthSession } from '../utils/authSession';
 import './Layout.css';
 
 const LANGS = [
@@ -34,23 +36,12 @@ const Layout = ({ children }) => {
     const idx = LANGS.findIndex(l => l.code === i18n.language);
     return idx !== -1 ? idx : 0;
   });
-  const [currentUser, setCurrentUser] = useState(null);
+  const { sessionUser: currentUser, isSignedIn } = useAuthSession();
   const [savedCount, setSavedCount] = useState(0);
   const lang = LANGS[langIndex] || LANGS[0];
 
   useEffect(() => {
-    const handleStorageChange = () => {
-      const userStr = localStorage.getItem('yojana_sarthi_current_user');
-      if (userStr) {
-        try {
-          setCurrentUser(JSON.parse(userStr));
-        } catch (err) {
-          console.error('Failed to parse user session:', err);
-        }
-      } else {
-        setCurrentUser(null);
-      }
-
+    const syncSavedSchemes = () => {
       const savedStr = localStorage.getItem('yojana_sarthi_saved_schemes');
       if (savedStr) {
         try {
@@ -64,15 +55,13 @@ const Layout = ({ children }) => {
       }
     };
 
-    handleStorageChange();
-    window.addEventListener('storage', handleStorageChange);
-    window.addEventListener('profileUpdate', handleStorageChange);
-    window.addEventListener('savedSchemesUpdate', handleStorageChange);
+    syncSavedSchemes();
+    window.addEventListener('storage', syncSavedSchemes);
+    window.addEventListener('savedSchemesUpdate', syncSavedSchemes);
 
     return () => {
-      window.removeEventListener('storage', handleStorageChange);
-      window.removeEventListener('profileUpdate', handleStorageChange);
-      window.removeEventListener('savedSchemesUpdate', handleStorageChange);
+      window.removeEventListener('storage', syncSavedSchemes);
+      window.removeEventListener('savedSchemesUpdate', syncSavedSchemes);
     };
   }, []);
 
@@ -160,12 +149,19 @@ const Layout = ({ children }) => {
             <span>{lang.label}</span>
           </button>
 
-          <Link to="/profile" className="user-profile-badge-link" title="View Profile Vault">
-            <div className="user-profile-badge">
-              <span className="profile-avatar-dot"><User size={14} /></span>
-              <span className="profile-display-name">{displayName}</span>
-            </div>
-          </Link>
+          {isSignedIn ? (
+            <Link to="/profile" className="user-profile-badge-link" title="View Profile Vault">
+              <div className="user-profile-badge">
+                <span className="profile-avatar-dot"><User size={14} /></span>
+                <span className="profile-display-name">{displayName}</span>
+              </div>
+            </Link>
+          ) : (
+            <Link to="/login" className="header-login-btn" title="Sign in or register a citizen account">
+              <LogIn size={15} />
+              <span>Sign In</span>
+            </Link>
+          )}
         </div>
       </header>
 
@@ -196,6 +192,7 @@ const Layout = ({ children }) => {
             <Link to="/ai-assistant">AI Assistant</Link>
             <Link to="/docs">Document Vault</Link>
             <Link to="/profile">Profile</Link>
+            {!isSignedIn && <Link to="/login">Sign In</Link>}
           </div>
         </div>
       </footer>

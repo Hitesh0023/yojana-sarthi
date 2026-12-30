@@ -183,6 +183,26 @@
   background: rgba(239, 68, 68, 0.16);
 }
 
+.sidebar-login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: var(--saffron-gradient);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.sidebar-login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-saffron);
+}
+
 .user-mini-profile {
   display: flex;
   align-items: center;
@@ -233,4 +253,9 @@
 .info .status-pill.unverified {
   color: #FDE68A;
   background: rgba(245, 158, 11, 0.18);
+}
+
+.info .status-pill.guest {
+  color: #CBD5E1;
+  background: rgba(148, 163, 184, 0.18);
 }

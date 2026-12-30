@@ -41,8 +41,35 @@
   font-weight: 600;
 }
 
-.btn-edit {
+.profile-header-actions {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-signin-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--saffron-gradient);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(255, 107, 0, 0.25);
+  transition: var(--transition);
+}
+
+.btn-signin-header:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(255, 107, 0, 0.35);
+  color: #FFFFFF;
+}
+
+.btn-edit {
   border: 1px solid var(--primary);
   color: var(--primary);
   background: white;
@@ -54,6 +81,98 @@
 .btn-edit:hover {
   background-color: var(--primary);
   color: white;
+}
+
+.guest-signin-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: linear-gradient(135deg, #FFF7ED 0%, #EFF6FF 100%);
+  border: 1px solid #FDBA74;
+  border-left: 4px solid var(--saffron, #F97316);
+  border-radius: 10px;
+  padding: 1rem 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.guest-signin-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.guest-signin-copy strong {
+  color: var(--primary);
+  font-size: 0.98rem;
+}
+
+.guest-signin-copy span {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.btn-signin-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.btn-signin-cta:hover {
+  background: var(--saffron, #F97316);
+  color: #FFFFFF;
+}
+
+.settings-account-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.settings-account-card h3 {
+  font-size: 1.02rem;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.settings-account-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.btn-signout-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: var(--primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-signout-action:hover {
+  background: #FEE2E2;
+  border-color: #EF4444;
+  color: #B91C1C;
 }
 
 .profile-tabs {
@@ -1007,9 +1126,27 @@
   .profile-titles h1 {
     font-size: 1.25rem;
   }
-  .btn-edit {
+  .profile-header-actions {
     margin-left: 0;
     width: 100%;
+    flex-wrap: wrap;
+  }
+  .btn-signin-header,
+  .btn-edit {
+    flex: 1;
+    justify-content: center;
+    text-align: center;
+  }
+  .guest-signin-banner,
+  .settings-account-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+  .btn-signin-cta,
+  .btn-signout-action {
+    width: 100%;
+    justify-content: center;
   }
   .profile-tabs {
     overflow-x: auto;

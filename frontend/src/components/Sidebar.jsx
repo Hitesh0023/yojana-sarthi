@@ -13,6 +13,7 @@ import {
   User,
   Languages,
   X,
+  LogIn,
   LogOut,
   Users,
   HelpCircle,
@@ -20,43 +21,26 @@ import {
 } from 'lucide-react';
 import emblem from '../assets/images/emblem.png';
 import './Sidebar.css';
-import { auth } from '../firebase';
-import { signOut } from 'firebase/auth';
+import { useAuthSession, clearAuthSession } from '../utils/authSession';
 import { useTranslation } from 'react-i18next';
 
 const Sidebar = ({ isOpen, onClose, savedCount = 0 }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const [currentUser, setCurrentUser] = useState(null);
+  const { sessionUser: currentUser, isSignedIn } = useAuthSession();
   const [profile, setProfile] = useState(null);
 
   const handleLogout = async () => {
     if (window.confirm('Are you sure you want to log out?')) {
-      try {
-        if (auth) await signOut(auth);
-      } catch (err) {
-        console.error('Sign out error:', err);
-      } finally {
-        localStorage.removeItem('yojana_sarthi_current_user');
-        localStorage.removeItem('yojana_sarthi_profile');
-        localStorage.removeItem('yojana_sarthi_docs');
-        window.dispatchEvent(new Event('profileUpdate'));
-        onClose();
-        navigate('/login');
-      }
+      await clearAuthSession();
+      onClose();
+      navigate('/login');
     }
   };
 
   useEffect(() => {
-    const syncState = () => {
-      const userStr = localStorage.getItem('yojana_sarthi_current_user');
-      if (userStr) {
-        try { setCurrentUser(JSON.parse(userStr)); } catch {}
-      } else {
-        setCurrentUser(null);
-      }
-
+    const syncProfile = () => {
       const profileStr = localStorage.getItem('yojana_sarthi_profile');
       if (profileStr) {
         try { setProfile(JSON.parse(profileStr)); } catch {}
@@ -65,12 +49,12 @@ const Sidebar = ({ isOpen, onClose, savedCount = 0 }) => {
       }
     };
 
-    syncState();
-    window.addEventListener('storage', syncState);
-    window.addEventListener('profileUpdate', syncState);
+    syncProfile();
+    window.addEventListener('storage', syncProfile);
+    window.addEventListener('profileUpdate', syncProfile);
     return () => {
-      window.removeEventListener('storage', syncState);
-      window.removeEventListener('profileUpdate', syncState);
+      window.removeEventListener('storage', syncProfile);
+      window.removeEventListener('profileUpdate', syncProfile);
     };
   }, [isOpen]);
 
@@ -111,6 +95,7 @@ const Sidebar = ({ isOpen, onClose, savedCount = 0 }) => {
       items: [
         { name: t('nav.profile', 'Citizen Profile'), icon: <User size={18} />, path: '/profile' },
         { name: 'Language Settings', icon: <Languages size={18} />, path: '/multilingual' },
+        ...(!isSignedIn ? [{ name: 'Sign In / Register', icon: <LogIn size={18} />, path: '/login' }] : []),
       ]
     }
   ];
@@ -175,18 +160,25 @@ const Sidebar = ({ isOpen, onClose, savedCount = 0 }) => {
       <div className="sidebar-footer">
         <Link to="/profile" onClick={onClose} className="user-mini-profile-link">
           <div className="user-mini-profile">
-            <div className="avatar">{initials}</div>
+            <div className="avatar">{isSignedIn ? initials : 'G'}</div>
             <div className="info">
-              <p className="name">{fullName}</p>
-              <span className={`status-pill ${isAdmin ? 'verified' : (profile?.verification_status === 'Verified' ? 'verified' : 'unverified')}`}>
-                {isAdmin ? 'System Administrator' : (profile?.verification_status === 'Verified' ? 'Verified Beneficiary' : 'Standard Citizen')}
+              <p className="name">{isSignedIn ? fullName : 'Guest Visitor'}</p>
+              <span className={`status-pill ${!isSignedIn ? 'guest' : (isAdmin ? 'verified' : (profile?.verification_status === 'Verified' ? 'verified' : 'unverified'))}`}>
+                {!isSignedIn ? 'Not signed in' : (isAdmin ? 'System Administrator' : (profile?.verification_status === 'Verified' ? 'Verified Beneficiary' : 'Standard Citizen'))}
               </span>
             </div>
           </div>
         </Link>
-        <button className="sidebar-logout-btn" onClick={handleLogout} title="Log Out" aria-label="Log Out">
-          <LogOut size={18} />
-        </button>
+        {isSignedIn ? (
+          <button className="sidebar-logout-btn" onClick={handleLogout} title="Log Out" aria-label="Log Out">
+            <LogOut size={18} />
+          </button>
+        ) : (
+          <Link to="/login" onClick={onClose} className="sidebar-login-btn" title="Sign In">
+            <LogIn size={15} />
+            <span>Sign In</span>
+          </Link>
+        )}
       </div>
     </aside>
   );

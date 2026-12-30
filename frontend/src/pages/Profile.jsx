@@ -13,14 +13,20 @@ import {
   BookOpen,
   MapPin,
   CreditCard,
-  Gauge
+  Gauge,
+  LogIn,
+  LogOut
 } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import './Profile.css';
 import { auth, db, withTimeout } from '../firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { useAuthSession, clearAuthSession } from '../utils/authSession';
 
 const Profile = () => {
+  const navigate = useNavigate();
+  const { sessionUser, isSignedIn } = useAuthSession();
   const [activeTab, setActiveTab] = useState('info');
   const [profileData, setProfileData] = useState({
     fullName: '',
@@ -53,23 +59,28 @@ const Profile = () => {
   // Load profile data and documents from Firebase on mount
   useEffect(() => {
     // 1. Get initial user
-    const currentUser = auth.currentUser;
+    const currentUser = auth?.currentUser;
     if (currentUser) {
       fetchProfile(currentUser.uid);
+    } else {
+      loadLocalFallback();
     }
 
     // 2. Listen for auth changes
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        fetchProfile(user.uid);
-      } else {
-        // Fallback to local storage if signed out
-        loadLocalFallback();
-      }
-    });
+    const unsubscribe = auth
+      ? onAuthStateChanged(auth, (user) => {
+          if (user) {
+            fetchProfile(user.uid);
+          } else {
+            // Fallback to local storage if signed out
+            loadLocalFallback();
+          }
+        })
+      : () => {};
 
     // Helper to fetch profile from Firestore
     async function fetchProfile(userId) {
+      if (!db) return;
       try {
         const docRef = doc(db, 'citizens', userId);
         const docSnap = await withTimeout(getDoc(docRef), 4000, 'Firestore profile read');
@@ -163,8 +174,8 @@ const Profile = () => {
             localStorage.setItem('yojana_sarthi_docs', JSON.stringify(freshDocs));
 
             // Save to Firebase
-            const currentUser = auth.currentUser;
-            if (currentUser) {
+            const currentUser = auth?.currentUser;
+            if (currentUser && db) {
               try {
                 await withTimeout(setDoc(doc(db, 'citizens', currentUser.uid), {
                   id: currentUser.uid,
@@ -231,8 +242,8 @@ const Profile = () => {
     localStorage.setItem('yojana_sarthi_profile', JSON.stringify(updated));
     
     // Save to Firebase
-    const currentUser = auth.currentUser;
-    if (currentUser) {
+    const currentUser = auth?.currentUser;
+    if (currentUser && db) {
       try {
         await withTimeout(setDoc(doc(db, 'citizens', currentUser.uid), {
           id: currentUser.uid,
@@ -270,8 +281,8 @@ const Profile = () => {
     localStorage.setItem('yojana_sarthi_docs', JSON.stringify(updatedDocs));
     
     // Save to Firebase
-    const currentUser = auth.currentUser;
-    if (currentUser) {
+    const currentUser = auth?.currentUser;
+    if (currentUser && db) {
       try {
         await withTimeout(updateDoc(doc(db, 'citizens', currentUser.uid), {
           documents: updatedDocs
@@ -290,8 +301,8 @@ const Profile = () => {
     localStorage.setItem('yojana_sarthi_docs', JSON.stringify(updatedDocs));
     
     // Save to Firebase
-    const currentUser = auth.currentUser;
-    if (currentUser) {
+    const currentUser = auth?.currentUser;
+    if (currentUser && db) {
       try {
         await withTimeout(updateDoc(doc(db, 'citizens', currentUser.uid), {
           documents: updatedDocs
@@ -418,8 +429,8 @@ const Profile = () => {
       localStorage.setItem('yojana_sarthi_docs', JSON.stringify(freshDocs));
 
       // 2. Write to Firebase
-      const currentUser = auth.currentUser;
-      if (currentUser) {
+      const currentUser = auth?.currentUser;
+      if (currentUser && db) {
         try {
           await withTimeout(setDoc(doc(db, 'citizens', currentUser.uid), {
             id: currentUser.uid,
@@ -471,8 +482,8 @@ const Profile = () => {
       localStorage.setItem('yojana_sarthi_docs', JSON.stringify(userDocs));
 
       // Write to Firebase
-      const currentUser = auth.currentUser;
-      if (currentUser) {
+      const currentUser = auth?.currentUser;
+      if (currentUser && db) {
         try {
           await withTimeout(setDoc(doc(db, 'citizens', currentUser.uid), {
             id: currentUser.uid,
@@ -1088,6 +1099,37 @@ const Profile = () => {
       case 'settings':
         return (
           <div className="tab-pane">
+            <div className="settings-account-card">
+              <div>
+                <h3>{isSignedIn ? 'Active Citizen Session' : 'Sign In to Sync Your Profile'}</h3>
+                <p>
+                  {isSignedIn
+                    ? `Signed in${sessionUser?.email ? ` as ${sessionUser.email}` : ''}. Your profile and saved documents sync with your account.`
+                    : 'You are browsing in Guest mode. Sign in or create an account to save your profile, Aadhaar verification, and bookmarked schemes.'}
+                </p>
+              </div>
+              {isSignedIn ? (
+                <button
+                  type="button"
+                  className="btn-signout-action"
+                  onClick={async () => {
+                    if (window.confirm('Are you sure you want to log out?')) {
+                      await clearAuthSession();
+                      navigate('/login');
+                    }
+                  }}
+                >
+                  <LogOut size={16} />
+                  <span>Log Out</span>
+                </button>
+              ) : (
+                <Link to="/login" className="btn-signin-cta">
+                  <LogIn size={16} />
+                  <span>Sign In / Register</span>
+                </Link>
+              )}
+            </div>
+
             <div className="settings-panel">
               <h3>Reset Profile Data</h3>
               <p>Clearing profile data will remove all configuration settings stored locally.</p>
@@ -1114,8 +1156,8 @@ const Profile = () => {
                     setDocuments([]);
                     
                     // Clear in Firebase
-                    const currentUser = auth.currentUser;
-                    if (currentUser) {
+                    const currentUser = auth?.currentUser;
+                    if (currentUser && db) {
                       try {
                         await deleteDoc(doc(db, 'citizens', currentUser.uid));
                       } catch (err) {
@@ -1143,16 +1185,41 @@ const Profile = () => {
     <div className="profile-page">
       <div className="profile-header">
         <div className="profile-avatar">
-          {profileData.fullName ? profileData.fullName.charAt(0).toUpperCase() : 'C'}
+          {profileData.fullName ? profileData.fullName.charAt(0).toUpperCase() : (isSignedIn ? 'C' : 'G')}
         </div>
         <div className="profile-titles">
-          <h1>{profileData.fullName || 'Citizen Profile'}</h1>
-          <p>Yojana Sarthi Registered Citizen</p>
+          <h1>{profileData.fullName || (isSignedIn ? 'Citizen Profile' : 'Guest Profile (Not Signed In)')}</h1>
+          <p>
+            {isSignedIn
+              ? (sessionUser?.email ? `Signed in as ${sessionUser.email}` : 'Yojana Sarthi Registered Citizen')
+              : 'Local Guest Session — Sign in to save your profile & DigiLocker credentials'}
+          </p>
         </div>
-        {!isEditing && (
-          <button className="btn-edit" onClick={() => setIsEditing(true)}>Edit Profile Info</button>
-        )}
+        <div className="profile-header-actions">
+          {!isSignedIn && (
+            <Link to="/login" className="btn-signin-header">
+              <LogIn size={16} />
+              <span>Sign In</span>
+            </Link>
+          )}
+          {!isEditing && (
+            <button className="btn-edit" onClick={() => setIsEditing(true)}>Edit Profile Info</button>
+          )}
+        </div>
       </div>
+
+      {!isSignedIn && (
+        <div className="guest-signin-banner">
+          <div className="guest-signin-copy">
+            <strong>You are currently viewing a guest profile.</strong>
+            <span>Sign in or create an account to save your details, sync DigiLocker documents, and access personalized scheme tracking on any device.</span>
+          </div>
+          <Link to="/login" className="btn-signin-cta">
+            <LogIn size={16} />
+            <span>Sign In / Register</span>
+          </Link>
+        </div>
+      )}
 
       <div className="profile-tabs">
         {tabs.map(tab => (
