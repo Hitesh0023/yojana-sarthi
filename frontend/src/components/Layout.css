@@ -271,7 +271,7 @@
 .gov-footer {
   background: #071A33;
   color: #CBD5E1;
-  padding: 1.75rem 2rem;
+  padding: 1.75rem 9rem 2rem 2rem;
   border-top: 3px solid var(--saffron);
   margin-top: 3rem;
 }
@@ -396,7 +396,7 @@
     font-size: 0.78rem;
   }
   .gov-footer {
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 1rem 4.75rem;
     margin-top: 2rem;
   }
   .footer-inner-wrap {
